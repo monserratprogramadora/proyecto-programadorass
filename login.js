@@ -1,3 +1,4 @@
+//Este código JavaScript valida el inicio de sesión,obteniendo el número de control y la contraseña.Después busca los datos del usuario guardados en el almacenamiento local.
 const formulario = document.getElementById("loginForm");
 //programadorass
 formulario.addEventListener("submit", function(event) {
