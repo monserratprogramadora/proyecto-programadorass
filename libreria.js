@@ -1,3 +1,4 @@
+//Este código JavaScript identifica el semestre del usuario y muestra el catálogo de libros correspondiente.
 let semestre = document.body.dataset.semestre;
 
 let catalogos = {
