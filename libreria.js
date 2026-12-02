@@ -1,4 +1,5 @@
 //Este código JavaScript identifica el semestre del usuario y muestra el catálogo de libros correspondiente.
+//También verifica que haya iniciado sesión, muestra su nombre de bienvenida y permite buscar libros, agregarlos o eliminarlos del carrito, calcular el total de la compra y cerrar sesión.
 let semestre = document.body.dataset.semestre;
 
 let catalogos = {
