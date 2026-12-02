@@ -1,4 +1,5 @@
 //Este código JavaScript permite registrar nuevos usuarios, obteniendo sus datos personales y escolares.Verifica que las contraseñas coincidan, que tengan al menos 8 caracteres y que el número de control no esté registrado.
+//Finalmente, guarda la información en localStorage, muestra un mensaje de confirmación y redirige al inicio de sesión.
 const formularioRegistro = document.getElementById("registroForm");
 
 formularioRegistro.addEventListener("submit", function(event) {
