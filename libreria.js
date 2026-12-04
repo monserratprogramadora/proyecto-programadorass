@@ -1,57 +1,58 @@
-//Este código JavaScript identifica el semestre del usuario y muestra el catálogo de libros correspondiente.
-//También verifica que haya iniciado sesión, muestra su nombre de bienvenida y permite buscar libros, agregarlos o eliminarlos del carrito, calcular el total de la compra y cerrar sesión.
+// This JavaScript code identifies the user's semester and displays the corresponding book catalog.
+// It also checks if the user is logged in, displays a welcome message, and allows users to search for books, add or remove them from the shopping cart, calculate the purchase total, and log out.
+
 let semestre = document.body.dataset.semestre;
 
 let catalogos = {
     1: [
-        ["Temas selectos de Matematicas 1","Matematicas","",260,"temas de mate1.jpeg"],
-        ["Boarding pass 1","Inglés","",260,"boarding pass1.jpeg"],
-        ["Conciencia historica 1","Historia","",260,"concienciahistoria1.jpeg"],
-        ["Identificacion de materia y energia en el entorno","Ciencias","",260,"identificacion de materia.jpeg"],
-        ["Aplicacion de tecnologias digitales","Aplicaciones","",260,"historialibro.webp"]
+        ["Selected Mathematics Topics 1","Mathematics","",260,"temas de mate1.jpeg"],
+        ["Boarding Pass 1","English","",260,"boarding pass1.jpeg"],
+        ["Historical Awareness 1","History","",260,"concienciahistoria1.jpeg"],
+        ["Identification of Matter and Energy in the Environment","Science","",260,"identificacion de materia.jpeg"],
+        ["Application of Digital Technologies","Applications","",260,"historialibro.webp"]
     ],
     2: [
-        ["Temas selectos de matematicas 2","Matematicas","",260,"temas de mate 2sem.png"],
-        ["Boarding pass 2","Inglés","",260,"boarding pass2.gif"],
-        ["Conciencia historica 2","Historia","",260,"concienciashistorica2.jpeg"],
-        ["Cultura Digital 2","Cultura Digital","",260,"culturadigital2.jfif"],
-        ["Lengua y Comunicacion","Español","",260,"lengua2.jfif"]
+        ["Selected Mathematics Topics 2","Mathematics","",260,"temas de mate 2sem.png"],
+        ["Boarding Pass 2","English","",260,"boarding pass2.gif"],
+        ["Historical Awareness 2","History","",260,"concienciashistorica2.jpeg"],
+        ["Digital Culture 2","Digital Culture","",260,"culturadigital2.jfif"],
+        ["Language and Communication","Spanish","",260,"lengua2.jfif"]
     ],
     3: [
-        ["Pensamiento Matematico 3","Matematicas","",260,"pensamiento-matematico-3.webp"],
-        ["Boarding pass 3","Inglés","",260,"boarding-pass-3.webp"],
-        ["Conciencia historica 3","Historia","",260,"concienciahistorica3.jfif"],
-        ["Lengua y Comunicacion 3","Español","",260,"lengua3.jfif"],
-        ["Humanidades 3","Humanidades","",260,"humanidades3.jfif"],
-        ["Ciencias Sociales 3","Ciencias","",260,"sociales3.jfif"]
+        ["Mathematical Thinking 3","Mathematics","",260,"pensamiento-matematico-3.webp"],
+        ["Boarding Pass 3","English","",260,"boarding-pass-3.webp"],
+        ["Historical Awareness 3","History","",260,"concienciahistorica3.jfif"],
+        ["Language and Communication 3","Spanish","",260,"lengua3.jfif"],
+        ["Humanities 3","Humanities","",260,"humanidades3.jfif"],
+        ["Social Sciences 3","Science","",260,"sociales3.jfif"]
     ],
     4: [
-        ["Temas selectos de matematicas 2","Matematicas","",260,""],
-        ["Boarding pass 4","Inglés","",260,"boarding pass4.gif"],
-        ["Conciencia historica","Historia","",260,""],
-        ["Aplicaciones de la administracion","Administraciòn","",260,""],
-        ["La energia en los procesos de la vida diaria","Ciencias","",260,""]
+        ["Selected Mathematics Topics 2","Mathematics","",260,""],
+        ["Boarding Pass 4","English","",260,"boarding pass4.gif"],
+        ["Historical Awareness","History","",260,""],
+        ["Business Administration Applications","Administration","",260,""],
+        ["Energy in Everyday Life Processes","Science","",260,""]
     ],
     5: [
-        ["Temas selectos de matematicas","Matematicas","",260,"matelibro.gif"],
-        ["Boarding pass 5","Inglés","",260,"libroingles.webp"],
-        ["Conciencia historica","Historia","",260,"historialibro.webp"],
-        ["Aplicaciones de la administracion","Administraciòn","",260,"administracionlibro.png"],
-        ["La energia en los procesos de la vida diaria","Ciencias","",260,"laenergialibro.gif"]
+        ["Selected Mathematics Topics","Mathematics","",260,"matelibro.gif"],
+        ["Boarding Pass 5","English","",260,"libroingles.webp"],
+        ["Historical Awareness","History","",260,"historialibro.webp"],
+        ["Business Administration Applications","Administration","",260,"administracionlibro.png"],
+        ["Energy in Everyday Life Processes","Science","",260,"laenergialibro.gif"]
     ],
     6: [
-        ["Temas selectos de matematicas 2","Matematicas","",260,""],
-        ["Boarding pass 6","Inglés","",260,"ingles-boarding-pass-6.webp"],
-        ["Conciencia historica","Historia","",260,""],
-        ["Aplicaciones de la administracion","Administraciòn","",260,""],
-        ["La energia en los procesos de la vida diaria","Ciencias","",260,""]
+        ["Selected Mathematics Topics 2","Mathematics","",260,""],
+        ["Boarding Pass 6","English","",260,"ingles-boarding-pass-6.webp"],
+        ["Historical Awareness","History","",260,""],
+        ["Business Administration Applications","Administration","",260,""],
+        ["Energy in Everyday Life Processes","Science","",260,""]
     ]
 };
 
 let libros = catalogos[semestre] || [];
 let carrito = [];
 
-// COMPROBAR USUARIO
+// CHECK USER
 let controlActivo = sessionStorage.getItem("usuarioActivo");
 let usuarios = JSON.parse(localStorage.getItem("usuarios") || "[]");
 
@@ -67,10 +68,10 @@ else if(usuario.semestre != semestre){
 
 else {
     document.getElementById("bienvenida").innerText =
-    "¡Hola, " + usuario.nombre + "!";
+    "Hello, " + usuario.nombre + "!";
 }
 
-// MOSTRAR LIBROS
+// DISPLAY BOOKS
 function mostrarLibros(){
     let catalogo = document.getElementById("catalogo");
     catalogo.innerHTML = "";
@@ -86,7 +87,7 @@ function mostrarLibros(){
         <p class="text-secondary">${libro[2]}</p>
         <p class="precio">$${libro[3].toFixed(2)}</p>
         <button class="btn btn-principal w-100" onclick="agregarCarrito(${i})">
-        Agregar al carrito
+        Add to Cart
         </button>
         </div>
         </div>
@@ -94,14 +95,14 @@ function mostrarLibros(){
     });
 }
 
-// AGREGAR AL CARRITO
+// ADD TO CART
 function agregarCarrito(i){
     let libro = libros[i];
 
     let encontrado = carrito.find(item=>item.nombre===libro[0]);
 
     if(encontrado){
-        alert("Este libro ya está agregado al carrito.");
+        alert("This book is already in your shopping cart.");
         return;
     }
 
@@ -112,17 +113,17 @@ function agregarCarrito(i){
     });
 
     mostrarCarrito();
-    alert("Libro agregado al carrito.");
+    alert("Book added to cart.");
 }
 
-// MOSTRAR CARRITO
+// DISPLAY SHOPPING CART
 function mostrarCarrito(){
     let contenido = document.getElementById("productosCarrito");
     let total = 0, cantidad = 0;
     contenido.innerHTML = "";
 
     if(carrito.length===0)
-        contenido.innerHTML = '<p class="text-secondary text-center">Tu carrito está vacío.</p>';
+        contenido.innerHTML = '<p class="text-secondary text-center">Your cart is empty.</p>';
 
     carrito.forEach((libro,i)=>{
         let subtotal = libro.precio*libro.cantidad;
@@ -132,10 +133,10 @@ function mostrarCarrito(){
         contenido.innerHTML += `
         <div class="border rounded p-3 mb-3">
         <h6>${libro.nombre}</h6>
-        <p>Precio: $${libro.precio.toFixed(2)}</p>
-        <p>Cantidad: ${libro.cantidad}</p>
+        <p>Price: $${libro.precio.toFixed(2)}</p>
+        <p>Quantity: ${libro.cantidad}</p>
         <p class="fw-bold">Subtotal: $${subtotal.toFixed(2)}</p>
-        <button class="btn btn-danger btn-sm" onclick="eliminarLibro(${i})">Eliminar</button>
+        <button class="btn btn-danger btn-sm" onclick="eliminarLibro(${i})">Remove</button>
         </div>`;
     });
 
@@ -143,13 +144,13 @@ function mostrarCarrito(){
     document.getElementById("cantidadCarrito").innerText = cantidad;
 }
 
-// ELIMINAR LIBRO
+// REMOVE BOOK
 function eliminarLibro(i){
     carrito.splice(i,1);
     mostrarCarrito();
 }
 
-// BUSCADOR
+// SEARCH BOOKS
 function buscarLibros(){
     let texto = document.getElementById("buscarLibro").value.toLowerCase();
     let elementos = document.getElementsByClassName("libro-item");
@@ -165,24 +166,24 @@ function buscarLibros(){
     encontrados ? "none" : "block";
 }
 
-// FINALIZAR COMPRA
+// COMPLETE PURCHASE
 function finalizarCompra(){
-    if(carrito.length===0) alert("Tu carrito está vacío.");
+    if(carrito.length===0) alert("Your cart is empty.");
     else{
-        alert("¡Compra realizada correctamente! Gracias por tu compra.");
+        alert("Purchase completed successfully! Thank you for shopping with us.");
         carrito = [];
         mostrarCarrito();
     }
 }
 
-// CERRAR SESIÓN
+// LOG OUT
 function cerrarSesion(){
-    if(confirm("¿Deseas cerrar sesión?")){
+    if(confirm("Do you want to log out?")){
         sessionStorage.removeItem("usuarioActivo");
         window.location.href = "login.html";
     }
 }
 
-// INICIAR
+// INITIALIZE
 mostrarLibros();
 mostrarCarrito();
