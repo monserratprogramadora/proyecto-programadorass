@@ -1,11 +1,12 @@
-//Este código JavaScript permite registrar nuevos usuarios, obteniendo sus datos personales y escolares.Verifica que las contraseñas coincidan, que tengan al menos 8 caracteres y que el número de control no esté registrado.
-//Finalmente, guarda la información en localStorage, muestra un mensaje de confirmación y redirige al inicio de sesión.
+// This JavaScript code allows new users to register by collecting their personal and academic information. It checks that passwords match, contain at least 8 characters, and that the student ID number is not already registered.
+// Finally, it saves the information in localStorage, displays a confirmation message, and redirects the user to the login page.
+
 const formularioRegistro = document.getElementById("registroForm");
 
 formularioRegistro.addEventListener("submit", function(event) {
     event.preventDefault();
 
-    // Obtener datos del formulario
+    // Get form data
     const nombre = document.getElementById("nombre").value.trim();
     const apellidoP = document.getElementById("apellidoP").value.trim();
     const apellidoM = document.getElementById("apellidoM").value.trim();
@@ -16,33 +17,33 @@ formularioRegistro.addEventListener("submit", function(event) {
     const turno = document.getElementById("turno").value;
     const especialidad = document.getElementById("especialidad").value;
 
-    // Validar contraseñas
+    // Validate passwords
     if (password !== confirmar) {
-        alert("Las contraseñas no coinciden.");
+        alert("Passwords do not match.");
         return;
     }
 
     if (password.length < 8) {
-        alert("La contraseña debe tener al menos 8 caracteres.");
+        alert("The password must contain at least 8 characters.");
         return;
     }
 
-    // Obtener usuarios existentes
+    // Get existing users
     const usuarios = JSON.parse(
         localStorage.getItem("usuarios") || "[]"
     );
 
-    // Verificar número de control duplicado
+    // Check for duplicate student ID numbers
     const existe = usuarios.some(usuario => 
         usuario.control === control
     );
 
     if (existe) {
-        alert("El número de control ya está registrado.");
+        alert("This student ID number is already registered.");
         return;
     }
 
-    // Crear nuevo usuario
+    // Create new user
     const nuevoUsuario = {
         nombre: nombre,
         apellidoP: apellidoP,
@@ -54,15 +55,15 @@ formularioRegistro.addEventListener("submit", function(event) {
         password: password
     };
 
-    // Agregar usuario
+    // Add user
     usuarios.push(nuevoUsuario);
 
-    // Guardar en localStorage
+    // Save to localStorage
     localStorage.setItem("usuarios", JSON.stringify(usuarios));
 
-    // Mostrar mensaje
-    alert("¡Usuario guardado correctamente!");
+    // Display confirmation message
+    alert("User registered successfully!");
 
-    // Redireccionar al login
+    // Redirect to login
     window.location.href = "login.html";
 });
