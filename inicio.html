@@ -1,13 +1,13 @@
-<!-- Este código HTML, CSS y JavaScript crea una librería escolar donde se muestran los libros con sus imágenes, descripciones y precios. -->
-<!-- También incluye un buscador, un carrito de compras para agregar y eliminar libros, calcular el total de la compra y finalizarla.
-Además, permite cerrar sesión y utiliza Bootstrap para mejorar el diseño de la página.-->
+<!-- This HTML, CSS, and JavaScript code creates a school bookstore where books are displayed with their images, descriptions, and prices. -->
+<!-- It also includes a search bar, a shopping cart to add and remove books, calculate the purchase total, and complete purchases. -->
+<!-- It also allows users to log out and uses Bootstrap to improve the page design. -->
+
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
-  //hola profe
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Librería Escolar</title>
+<title>School Bookstore</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
 <style>
@@ -19,7 +19,7 @@ body{background:#f5f6fa;font-family:Arial}
 .buscador{max-width:600px;margin:auto}
 .libro{border:0;border-radius:12px;height:100%;transition:.2s}
 .libro:hover{transform:translateY(-4px);box-shadow:0 5px 15px #0002}
-.imagen-libro{width:100%; height: 190px; object-fit: contain; padding: 10px; background: #fff;}
+.imagen-libro{width:100%; height:190px; object-fit:contain; padding:10px; background:#fff;}
 .precio{color:#030303;font-size:20px;font-weight:bold}
 .btn-principal{background:#993434;color:white}
 .btn-principal:hover{background:#660808;color:white}
@@ -32,67 +32,67 @@ footer{padding:18px;margin-top:50px;text-align:center}
 <!-- MENU -->
 <nav class="navbar">
 <div class="container">
-<a class="navbar-brand" href="#"> Librería Escolar del CBTIS 272</a>
+<a class="navbar-brand" href="#">School Bookstore of CBTIS 272</a>
 <div class="d-flex gap-2">
 <button class="btn btn-light" data-bs-toggle="offcanvas" data-bs-target="#carrito">
-🛒 Carrito <span id="cantidadCarrito" class="badge bg-danger">0</span>
+🛒 Cart <span id="cantidadCarrito" class="badge bg-danger">0</span>
 </button>
-<button class="btn btn-outline-light" onclick="cerrarSesion()">Cerrar sesión</button>
+<button class="btn btn-outline-light" onclick="cerrarSesion()">Log Out</button>
 </div>
 </div>
 </nav>
 
 <div class="container">
 
-<!-- PRESENTACION -->
+<!-- PRESENTATION -->
 <div class="principal text-center">
-<h1>¡Bienvenid@s a nuestra librería Aguilas!</h1>
-<p class="text-secondary">Encuentra los libros que necesitas para tus estudios.</p>
+<h1>Welcome to our Eagles Bookstore!</h1>
+<p class="text-secondary">Find the books you need for your studies.</p>
 <div class="buscador mt-4">
 <input type="text" id="buscarLibro" class="form-control form-control-lg"
-placeholder="🔍 Buscar..." onkeyup="buscarLibros()">
+placeholder="🔍 Search..." onkeyup="buscarLibros()">
 </div>
 </div>
 
-<!-- CATALOGO -->
-<h3 class="titulo-seccion mt-5 mb-4">Nuestro catálogo</h3>
+<!-- CATALOG -->
+<h3 class="titulo-seccion mt-5 mb-4">Our Catalog</h3>
 <div class="row g-4" id="catalogo"></div>
 <p id="sinResultados" class="text-center text-secondary mt-4" style="display:none">
-No se encontraron libros con ese nombre.
+No books were found with that name.
 </p>
 </div>
 
-<!-- CARRITO -->
+<!-- SHOPPING CART -->
 <div class="offcanvas offcanvas-end" tabindex="-1" id="carrito">
 <div class="offcanvas-header">
-<h5>🛒 Mi carrito de compras</h5>
+<h5>🛒 My Shopping Cart</h5>
 <button class="btn-close" data-bs-dismiss="offcanvas"></button>
 </div>
 <div class="offcanvas-body">
 <div id="productosCarrito"></div>
 <hr>
 <h5 class="text-end">Total: $<span id="total">0.00</span></h5>
-<button class="btn btn-success w-100 mt-3" onclick="finalizarCompra()">Finalizar compra</button>
+<button class="btn btn-success w-100 mt-3" onclick="finalizarCompra()">Complete Purchase</button>
 </div>
 </div>
 
 <footer>
-<p class="mb-0">Librería Escolar del CBTIS 272 | Todos los derechos reservados</p>
+<p class="mb-0">School Bookstore of CBTIS 272 | All rights reserved</p>
 </footer>
 
 <script>
-// LIBROS DEL CATALOGO
+// BOOK CATALOG
 let libros = [
-["Temas selectos de matematicas","Matematicas","Aprende el mundo de los numeros.",260,"matelibro.gif"],
-["Boarding pass 5","Inglés","Gramática del idioma inglés.",260,"libroingles.webp"],
-["Conciencia historica","Historia","Conoce nuestro pasado.",260,"historialibro.webp"],
-["Aplicaciones de la administracion","Administraciòn","Aprende a organizar y dirigir.",260,"administracionlibro.png"],
-["La energia en los procesos de la vida diaria","Ciencias","Explora sus tipos y transformaciones.",260,"laenergialibro.gif"],
+["Selected Mathematics Topics","Mathematics","Learn about the world of numbers.",260,"matelibro.gif"],
+["Boarding Pass 5","English","English language grammar.",260,"libroingles.webp"],
+["Historical Awareness","History","Learn about our past.",260,"historialibro.webp"],
+["Business Administration Applications","Administration","Learn how to organize and manage.",260,"administracionlibro.png"],
+["Energy in Everyday Life Processes","Science","Explore its types and transformations.",260,"laenergialibro.gif"],
 ];
 
 let carrito = [];
 
-// MOSTRAR LIBROS
+// DISPLAY BOOKS
 function mostrarLibros(){
 let catalogo = document.getElementById("catalogo");
 catalogo.innerHTML = "";
@@ -108,7 +108,7 @@ catalogo.innerHTML += `
 <p class="text-secondary">${libro[2]}</p>
 <p class="precio">$${libro[3].toFixed(2)}</p>
 <button class="btn btn-principal w-100" onclick="agregarCarrito(${i})">
-Agregar al carrito
+Add to Cart
 </button>
 </div>
 </div>
@@ -116,7 +116,7 @@ Agregar al carrito
 });
 }
 
-// AGREGAR AL CARRITO
+// ADD TO CART
 function agregarCarrito(indice){
 let libro = libros[indice];
 let encontrado = carrito.find(item=>item.nombre===libro[0]);
@@ -125,17 +125,17 @@ if(encontrado) encontrado.cantidad++;
 else carrito.push({nombre:libro[0],precio:libro[3],cantidad:1});
 
 mostrarCarrito();
-alert("Libro agregado al carrito.");
+alert("Book added to cart.");
 }
 
-// MOSTRAR CARRITO
+// DISPLAY SHOPPING CART
 function mostrarCarrito(){
 let contenido = document.getElementById("productosCarrito");
 let total = 0, cantidad = 0;
 contenido.innerHTML = "";
 
 if(carrito.length===0)
-contenido.innerHTML = '<p class="text-secondary text-center">Tu carrito está vacío.</p>';
+contenido.innerHTML = '<p class="text-secondary text-center">Your cart is empty.</p>';
 
 carrito.forEach((libro,i)=>{
 let subtotal = libro.precio*libro.cantidad;
@@ -145,10 +145,10 @@ cantidad += libro.cantidad;
 contenido.innerHTML += `
 <div class="border rounded p-3 mb-3">
 <h6>${libro.nombre}</h6>
-<p>Precio: $${libro.precio.toFixed(2)}</p>
-<p>Cantidad: ${libro.cantidad}</p>
+<p>Price: $${libro.precio.toFixed(2)}</p>
+<p>Quantity: ${libro.cantidad}</p>
 <p class="fw-bold">Subtotal: $${subtotal.toFixed(2)}</p>
-<button class="btn btn-danger btn-sm" onclick="eliminarLibro(${i})">Eliminar</button>
+<button class="btn btn-danger btn-sm" onclick="eliminarLibro(${i})">Remove</button>
 </div>`;
 });
 
@@ -156,13 +156,13 @@ document.getElementById("total").innerText = total.toFixed(2);
 document.getElementById("cantidadCarrito").innerText = cantidad;
 }
 
-// ELIMINAR LIBRO
+// REMOVE BOOK
 function eliminarLibro(i){
 carrito.splice(i,1);
 mostrarCarrito();
 }
 
-// BUSCADOR
+// SEARCH BOOKS
 function buscarLibros(){
 let texto = document.getElementById("buscarLibro").value.toLowerCase();
 let elementos = document.getElementsByClassName("libro-item");
@@ -178,23 +178,23 @@ document.getElementById("sinResultados").style.display =
 encontrados ? "none" : "block";
 }
 
-// FINALIZAR COMPRA
+// COMPLETE PURCHASE
 function finalizarCompra(){
-if(carrito.length===0) alert("Tu carrito está vacío.");
+if(carrito.length===0) alert("Your cart is empty.");
 else{
-alert("¡Compra realizada correctamente! Gracias por tu compra.");
+alert("Purchase completed successfully! Thank you for shopping with us.");
 carrito = [];
 mostrarCarrito();
 }
 }
 
-// CERRAR SESION
+// LOG OUT
 function cerrarSesion(){
-if(confirm("¿Deseas cerrar sesión?"))
+if(confirm("Do you want to log out?"))
 window.location.href = "Login.html";
 }
 
-// INICIAR CATALOGO
+// INITIALIZE CATALOG
 mostrarLibros();
 mostrarCarrito();
 </script>
