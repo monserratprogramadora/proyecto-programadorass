@@ -1,70 +1,72 @@
- <!-- Este código HTML crea la página de inicio de sesión de la librería.
-Contiene campos para ingresar el número de control y la contraseña, un enlace para recuperar la contraseña y botones para ingresar o registrarse. -->
- <!-- También conecta los archivos de estilos CSS y JavaScript para darle diseño y permitir su funcionamiento.-->
+<!-- This HTML code creates the bookstore login page.
+It contains fields to enter the student ID number and password, a link to recover the password, and buttons to log in or register. -->
+<!-- It also connects the CSS and JavaScript files to provide the design and functionality. -->
+
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Mi página</title>
+    <title>Login - My Page</title>
     <link href="c:\Users\6B PV\Downloads\mathew-schwartz-dJb4w5hy0OA-unsplash.jpg"
           rel="stylesheet">
     <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
     <div class="login-card">
-        <h2>Bienvenido</h2>
+        <h2>Welcome</h2>
         <p class="text-center text-muted">
-             Inicia sesión para continuar
+             Log in to continue
         </p>
 
         <form id="loginForm">
-            <!-- Número de control -->
+            <!-- Student ID Number -->
             <div class="mb-3">
                 <label for="control" class="form-label">
-                    Número de control
+                    Student ID Number
                 </label>
                 <input type="text"
                        class="form-control"
                        id="control"
                        name="control"
-                       placeholder="Ingresa tu número de control"
+                       placeholder="Enter your student ID number"
                        required>
             </div>
+
             <div class="mb-3">
                 <label for="password" class="form-label">
-                    Contraseña
+                    Password
                 </label>
                 <input type="password"
                        class="form-control"
                        id="password"
                        name="password"
-                       placeholder="Ingresa tu contraseña"
+                       placeholder="Enter your password"
                        required>
             </div>
             
             <div class="text-end mb-3">
                 <a href="forgot-password.html">
-                    ¿Olvidaste tu contraseña?
+                    Forgot your password?
                 </a>
             </div>
 
             <button type="submit"
                     class="btn btn-primary btn-login">
-                Ingresar
+                Log In
             </button>
         </form>
 
         <div class="registro mt-4">
-            <p>¿No tienes una cuenta?</p>
+            <p>Don't have an account?</p>
             <a href="registro.html"
                class="btn btn-outline-success btn-login">
-                Registrarse
+                Sign Up
             </a>
         </div>
     </div>
 
-    <!-- JavaScript de Login -->
+    <!-- Login JavaScript -->
     <script src="login.js"></script>
 </body>
 </html>
